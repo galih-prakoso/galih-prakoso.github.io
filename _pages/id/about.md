@@ -3,7 +3,7 @@ layout: about
 lang: id
 title: tentang
 permalink: /id/
-subtitle: Kandidat Doktor Teknik Industri, King Saud University · Dosen, Politeknik Industri Furnitur dan Pengolahan Kayu
+subtitle: Kandidat Doktor Teknik Industri, King Saud University · Dosen, Politeknik Industri Furnitur dan Pengolahan Kayu, Kementerian Perindustrian Republik Indonesia
 
 profile:
   align: right
