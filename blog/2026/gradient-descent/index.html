@@ -1,0 +1,116 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="QIPtNW0cEDzwKXNR7Sw7TFnL_nua1KNkrnMem6d8dOs"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Downhill in the Fog: Understanding Gradient Descent | Galih Prakoso </title> <meta name="author" content="Galih Prakoso"> <meta name="description" content="Optimization in Industrial Engineering, Day #8: how gradient descent works, its formula, and why the step size decides the outcome."> <meta name="keywords" content="additive manufacturing, FDM, batch scheduling, nesting, industrial engineering, King Saud University"> <meta property="og:site_name" content="Galih Prakoso"> <meta property="og:type" content="article"> <meta property="og:title" content="Galih Prakoso | Downhill in the Fog: Understanding Gradient Descent"> <meta property="og:url" content="https://galih-prakoso.github.io/blog/2026/gradient-descent/"> <meta property="og:description" content="Optimization in Industrial Engineering, Day #8: how gradient descent works, its formula, and why the step size decides the outcome."> <meta property="og:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-8-en.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Downhill in the Fog: Understanding Gradient Descent"> <meta name="twitter:description" content="Optimization in Industrial Engineering, Day #8: how gradient descent works, its formula, and why the step size decides the outcome."> <meta name="twitter:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-8-en.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%8E%93&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://galih-prakoso.github.io/blog/2026/gradient-descent/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Galih</span> Prakoso </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">writing <span class="sr-only">(current)</span> </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">language </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/">English</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/id/">Bahasa Indonesia</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Downhill in the Fog: Understanding Gradient Descent</h1> <p class="post-meta"> Created on November 29, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/optimization"> <i class="fa-solid fa-hashtag fa-sm"></i> optimization</a>   <a href="/blog/tag/gradient-descent"> <i class="fa-solid fa-hashtag fa-sm"></i> gradient-descent</a>   <a href="/blog/tag/step-size"> <i class="fa-solid fa-hashtag fa-sm"></i> step-size</a>   <a href="/blog/tag/eoq"> <i class="fa-solid fa-hashtag fa-sm"></i> eoq</a>   <a href="/blog/tag/industrial-engineering"> <i class="fa-solid fa-hashtag fa-sm"></i> industrial-engineering</a>   ·   <a href="/blog/category/optimization-series"> <i class="fa-solid fa-tag fa-sm"></i> optimization-series</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/justify.css?v=16"> <script src="/assets/js/lang-switch.js?v=1" data-lang="en" defer></script> <script src="/assets/js/img-zoom.js?v=1" defer></script> <script src="/assets/js/post-edit.js?v=1" data-src="_posts/2026-11-29-downhill-in-the-fog-gradient-descent.md" defer></script> <script src="/assets/js/series-nav.js?v=1" defer></script> <script src="/assets/js/share-buttons.js?v=4" defer></script> <script src="/assets/js/code-view.js?v=1" defer></script> <p><em>Series: Optimization in Industrial Engineering, Day #8. Topic: Gradient Descent</em> · <a href="/id/tulisan/2026/gradient-descent/">Baca dalam Bahasa Indonesia</a></p> <p>In <a href="/blog/2026/unimodal-vs-multimodal/">Day #5</a> and <a href="/blog/2026/convex-vs-non-convex/">Day #6</a>, we mentioned several times that gradient methods can get trapped in a local optimum. This time we look at how that method, <strong>gradient descent</strong>, works, from the analogy to the formula and a numerical example.</p> <h3 id="downhill-in-the-fog">Downhill in the Fog</h3> <p>Suppose we stand on a large hill, and thick fog covers our surroundings so that we can only see a few meters ahead. Our goal is to get down to the base. The rule is simple: feel which direction descends most steeply, take a step that way, then repeat. Cuevas et al. introduce gradient descent with this analogy. The method does not need to see the whole hill, only the slope where we stand.</p> <h3 id="a-one-line-formula">A One-Line Formula</h3> <p>Starting from an initial point \(x_0\), each step computes the next point with the formula:</p> \[x_{n+1} = x_n - \alpha \times \nabla f(x_n)\] <p>Here \(\nabla f(x_n)\) is the <strong>gradient</strong>, the slope of the function at the current point (for one variable, it equals the derivative). The minus sign makes us move against the direction in which the curve rises. If the curve rises to the right, \(x\) decreases. If the curve falls to the right, \(x\) increases. The quantity \(\alpha\) is the <strong>step size</strong>, and each step is called an <strong>iteration</strong>.</p> <h3 id="example-johns-order-quantity">Example: John’s Order Quantity</h3> <p>We use John’s inventory cost from <a href="/blog/2026/johns-problem-eoq-inventory/">Day #2</a>: \(TC(Q) = \frac{D}{Q}S + \frac{Q}{2}H\) with \(D = 1{,}000\), \(S = 50\), and \(H = 4\). The slope is \(TC'(Q) = -\frac{DS}{Q^2} + \frac{H}{2}\). We start from \(Q = 300\) with \(\alpha = 40\):</p> <table> <thead> <tr> <th style="text-align: right">Step</th> <th style="text-align: right">Q</th> <th style="text-align: right">Slope</th> <th style="text-align: right">Total cost</th> </tr> </thead> <tbody> <tr> <td style="text-align: right">0</td> <td style="text-align: right">300.00</td> <td style="text-align: right">+1.4444</td> <td style="text-align: right">766.67</td> </tr> <tr> <td style="text-align: right">1</td> <td style="text-align: right">242.22</td> <td style="text-align: right">+1.1478</td> <td style="text-align: right">690.87</td> </tr> <tr> <td style="text-align: right">2</td> <td style="text-align: right">196.31</td> <td style="text-align: right">+0.7026</td> <td style="text-align: right">647.32</td> </tr> <tr> <td style="text-align: right">3</td> <td style="text-align: right">168.21</td> <td style="text-align: right">+0.2328</td> <td style="text-align: right">633.67</td> </tr> <tr> <td style="text-align: right">4</td> <td style="text-align: right">158.89</td> <td style="text-align: right">+0.0196</td> <td style="text-align: right">632.46</td> </tr> <tr> <td style="text-align: right">5</td> <td style="text-align: right">158.11</td> <td style="text-align: right">−0.0001</td> <td style="text-align: right">632.46</td> </tr> </tbody> </table> <p><img src="/assets/img/blog/optimization-day-8-en.svg" alt="Gradient descent steps down the EOQ cost curve and the effect of step size" style="max-width: 100%; height: auto; display: block; margin: 1rem auto 0.25rem;"></p> <p style="text-align: center;"><em>Figure 1. Left: steps down the cost curve. Right: the effect of the step size (α).</em></p> <p>The steps get shorter because the slope gets gentler near the bottom. The result approaches \(Q^* = \sqrt{2DS/H} = 158.11\), the exact answer from the EOQ formula.</p> <h3 id="the-step-size-α-decides-the-outcome">The Step Size (α) Decides the Outcome</h3> <p>If the steps are too small, the method becomes very slow. If they are too large, we may jump over the bottom and land on the opposite side. The same thing happens in this example:</p> <table> <thead> <tr> <th style="text-align: right">α</th> <th style="text-align: left">Result</th> <th style="text-align: left">Note</th> </tr> </thead> <tbody> <tr> <td style="text-align: right">5</td> <td style="text-align: left">124 steps</td> <td style="text-align: left">Reaches the bottom, but slowly</td> </tr> <tr> <td style="text-align: right">40</td> <td style="text-align: left">7 steps</td> <td style="text-align: left">Just right</td> </tr> <tr> <td style="text-align: right">90</td> <td style="text-align: left">Never stops</td> <td style="text-align: left">Bounces between Q ≈ 132 and Q ≈ 210</td> </tr> </tbody> </table> <p>For this reason the step size is often adjusted while the process runs.</p> <h3 id="when-to-stop">When to Stop?</h3> <p>There are two common criteria. First, stop when the slope is very small (practically zero), or when the change in the solution is very small. Second, set a maximum number of iterations as a safeguard. If the slope formula is hard to obtain, the slope can be computed from two nearby points. In this example the result is Q = 158.110 after 5 steps, almost the same as with the formula (158.114).</p> <h3 id="limitations-of-gradient-descent">Limitations of Gradient Descent</h3> <p>Gradient descent only knows the slope around it. On a convex problem (<a href="/blog/2026/convex-vs-non-convex/">Day #6</a>), it always reaches the same bottom from any starting point. On a multimodal problem (<a href="/blog/2026/unimodal-vs-multimodal/">Day #5</a>), it stops in the dent closest to its starting point. It also needs a smooth curve. For EOQ with volume discounts, whose curve is sawtooth-shaped, the slope is undefined at the jump points. Day #9 will discuss situations where classical methods like this fail.</p> <h3 id="so-what-is-it-good-for">So What Is It Good For?</h3> <p>There are three practical lessons. First, gradient descent only needs a starting point and a slope, so it is easy to apply. Second, the step size must be tested so that it is neither too slow nor bouncing. Third, check the type of problem first: for convex problems the result can be trusted, while for others it is better to run it from several starting points.</p> <hr> <h3 id="python-script">Python Script</h3> <p>John’s example in this post can be reproduced with the following Python script. It prints the step table, compares several step sizes, computes the slope numerically, and then draws the plots. It requires Python 3.9+ with <code class="language-plaintext highlighter-rouge">numpy</code> and <code class="language-plaintext highlighter-rouge">matplotlib</code>. The script carries the author’s copyright notice (© 2026 Galih Prakoso, MIT License), which must be kept in every copy or modification.</p> <div class="code-view" data-src="/assets/code/day-8-gradient-descent.py"><a href="/assets/code/day-8-gradient-descent.py">day-8-gradient-descent.py</a></div> <hr> <h3 id="referensi">Referensi</h3> <p>Cuevas, E., Rosas Caro, J. C., Alejo Reyes, A., González Ayala, P., &amp; Rodriguez, A. (2025). <em>Optimization in Industrial Engineering: From Classical Methods to Modern Metaheuristics with MATLAB Applications</em> (Chapter 1, Section 1.3: Introduction to Solution Methods “the Gradient Descent”, pp. 7–9; Chapter 2, Section 2.3: The Stopping Criterion, p. 24). Springer Nature.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Galih Prakoso. © Galih Prakoso. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/al-folio/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "Peer-reviewed publications in reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-writing",
+          title: "writing",
+          description: "Daily notes and articles on optimization, industrial engineering, and manufacturing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "dropdown-english",
+              title: "English",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/";
+              },
+            },{id: "dropdown-bahasa-indonesia",
+              title: "Bahasa Indonesia",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/id/";
+              },
+            },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%34%34%35%31%30%39%33%31%32@%73%74%75%64%65%6E%74.%6B%73%75.%65%64%75.%73%61", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0006-1962-5336", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=yG2JbOAAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/galih-prakoso-255bb756", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

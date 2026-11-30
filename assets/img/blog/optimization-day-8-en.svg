@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" xmlns:c2pa="http://c2pa.org/manifest">
+<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#EFF6FF"/></linearGradient><linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0F172A"/><stop offset="100%" stop-color="#1E3A8A"/></linearGradient><linearGradient id="fogG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.85"/><stop offset="100%" stop-color="#CBD5E1" stop-opacity="0"/></linearGradient><filter id="sh" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.08"/></filter></defs>
+<rect width="1200" height="675" fill="url(#bgGrad)"/><rect width="1200" height="100" fill="url(#bannerGrad)"/>
+<text x="35" y="42" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="24" fill="#FFFFFF" letter-spacing="0.5">DOWNHILL IN THE FOG</text>
+<text x="35" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="#93C5FD">Gradient Descent: Follow the Slope Down to the Valley Floor</text>
+<rect x="825" y="28" width="340" height="42" rx="21" fill="#2563EB"/><text x="995" y="54" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="14" fill="#FFFFFF" text-anchor="middle">Series #8 • Industrial Eng. Optimization</text>
+<g filter="url(#sh)"><rect x="35" y="125" width="545" height="490" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/></g>
+<rect x="60" y="150" width="330" height="34" rx="8" fill="#DBEAFE"/><text x="75" y="172" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="15" fill="#1E40AF">Step by step (α = 40)</text>
+<g filter="url(#sh)"><rect x="620" y="125" width="545" height="490" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/></g>
+<rect x="645" y="150" width="330" height="34" rx="8" fill="#FEF3C7"/><text x="660" y="172" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="15" fill="#B45309">The step size (α) decides</text>
+<text x="60" y="209" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="14" fill="#334155">• Start from the initial point Q = 300</text>
+<text x="60" y="231" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="14" fill="#334155">• Every step follows the slope</text>
+<text x="60" y="253" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="14" fill="#059669">• Stops at Q ≈ 158.1 after 7 steps</text>
+<rect x="60" y="313" width="480" height="290" fill="url(#fogG)" opacity="0.0"/>
+<polyline points="70.0,486.9 73.8,495.0 77.5,502.6 81.2,509.7 85.0,516.4 88.7,522.6 92.5,528.4 96.3,533.8 100.0,538.9 103.8,543.6 107.5,548.0 111.2,552.1 115.0,555.9 118.8,559.4 122.5,562.6 126.2,565.6 130.0,568.3 133.8,570.7 137.5,573.0 141.2,575.0 145.0,576.8 148.8,578.4 152.5,579.8 156.2,581.0 160.0,582.1 163.8,583.0 167.5,583.7 171.2,584.2 175.0,584.6 178.8,584.9 182.5,585.0 186.2,585.0 190.0,584.8 193.8,584.5 197.5,584.1 201.2,583.6 205.0,583.0 208.8,582.2 212.5,581.4 216.2,580.4 220.0,579.3 223.7,578.2 227.5,576.9 231.3,575.6 235.0,574.2 238.8,572.7 242.5,571.1 246.2,569.4 250.0,567.6 253.8,565.8 257.5,563.9 261.2,561.9 265.0,559.9 268.8,557.8 272.5,555.6 276.2,553.4 280.0,551.1 283.8,548.7 287.5,546.3 291.2,543.8 295.0,541.3 298.8,538.7 302.5,536.1 306.2,533.4 310.0,530.7 313.8,527.9 317.5,525.0 321.2,522.2 325.0,519.2 328.8,516.3 332.5,513.3 336.2,510.2 340.0,507.1 343.8,504.0 347.5,500.8 351.2,497.6 355.0,494.4 358.8,491.1 362.5,487.8 366.2,484.4 370.0,481.1 373.8,477.7 377.5,474.2 381.3,470.7 385.0,467.2 388.7,463.7 392.5,460.1 396.2,456.5 400.0,452.9 403.8,449.2 407.5,445.6 411.2,441.9 415.0,438.1 418.8,434.4 422.5,430.6 426.3,426.8 430.0,423.0 433.7,419.1 437.5,415.2 441.2,411.3 445.0,407.4 448.8,403.5 452.5,399.5 456.2,395.5 460.0,391.5 463.8,387.5 467.5,383.5 471.3,379.4 475.0,375.3 478.7,371.2 482.5,367.1 486.2,363.0 490.0,358.8 493.8,354.6 497.5,350.5 501.2,346.3 505.0,342.0 508.8,337.8 512.5,333.5 516.2,329.3 520.0,325.0" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linejoin="round"/>
+<line x1="461.3" y1="390.1" x2="348.3" y2="500.2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<line x1="348.3" y1="500.2" x2="258.4" y2="563.4" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<line x1="258.4" y1="563.4" x2="203.4" y2="583.2" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<line x1="203.4" y1="583.2" x2="185.2" y2="585.0" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<line x1="185.2" y1="585.0" x2="183.7" y2="585.0" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+<circle cx="461.3" cy="390.1" r="8" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<text x="461.3" y="376.1" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">0: 300</text>
+<circle cx="348.3" cy="500.2" r="6" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<text x="348.3" y="486.2" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">1: 242</text>
+<circle cx="258.4" cy="563.4" r="6" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<text x="258.4" y="549.4" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">2: 196</text>
+<circle cx="203.4" cy="583.2" r="6" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<text x="203.4" y="569.2" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">3: 168</text>
+<circle cx="185.2" cy="585.0" r="6" fill="#DC2626" stroke="#FFF" stroke-width="2"/>
+<circle cx="183.7" cy="585.0" r="8" fill="#10B981" stroke="#FFF" stroke-width="2"/>
+<text x="187.7" y="615.0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#059669" text-anchor="middle">Q* ≈ 158.1</text>
+<rect x="60" y="315" width="250" height="30" rx="15" fill="url(#fogG)"/><text x="185" y="335" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-style="italic" fill="#475569" text-anchor="middle">fog: only the local slope is visible</text>
+<line x1="70" y1="585" x2="530" y2="585" stroke="#94A3B8" stroke-width="1.5"/><text x="530" y="603" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748B" text-anchor="end">Q</text>
+<rect x="640" y="207" width="505" height="110" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="655" y="225" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#F59E0B">α = 5: too small, 124 steps</text>
+<line x1="665" y1="299.0" x2="1120" y2="299.0" stroke="#94A3B8" stroke-dasharray="4,3"/>
+<polyline points="665.0,254.2 676.7,256.4 688.3,258.7 700.0,260.9 711.7,263.0 723.3,265.1 735.0,267.1 746.7,269.1 758.3,271.0 770.0,272.9 781.7,274.7 793.3,276.4 805.0,278.1 816.7,279.7 828.3,281.2 840.0,282.6 851.7,284.0 863.3,285.3 875.0,286.5 886.7,287.6 898.3,288.7 910.0,289.7 921.7,290.6 933.3,291.4 945.0,292.2 956.7,292.9 968.3,293.6 980.0,294.1 991.7,294.7 1003.3,295.2 1015.0,295.6 1026.7,296.0 1038.3,296.3 1050.0,296.6 1061.7,296.9 1073.3,297.2 1085.0,297.4 1096.7,297.6 1108.3,297.7 1120.0,297.9" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="665.0" cy="254.2" r="2.8" fill="#F59E0B"/>
+<circle cx="676.7" cy="256.4" r="2.8" fill="#F59E0B"/>
+<circle cx="688.3" cy="258.7" r="2.8" fill="#F59E0B"/>
+<circle cx="700.0" cy="260.9" r="2.8" fill="#F59E0B"/>
+<circle cx="711.7" cy="263.0" r="2.8" fill="#F59E0B"/>
+<circle cx="723.3" cy="265.1" r="2.8" fill="#F59E0B"/>
+<circle cx="735.0" cy="267.1" r="2.8" fill="#F59E0B"/>
+<circle cx="746.7" cy="269.1" r="2.8" fill="#F59E0B"/>
+<circle cx="758.3" cy="271.0" r="2.8" fill="#F59E0B"/>
+<circle cx="770.0" cy="272.9" r="2.8" fill="#F59E0B"/>
+<circle cx="781.7" cy="274.7" r="2.8" fill="#F59E0B"/>
+<circle cx="793.3" cy="276.4" r="2.8" fill="#F59E0B"/>
+<circle cx="805.0" cy="278.1" r="2.8" fill="#F59E0B"/>
+<circle cx="816.7" cy="279.7" r="2.8" fill="#F59E0B"/>
+<circle cx="828.3" cy="281.2" r="2.8" fill="#F59E0B"/>
+<circle cx="840.0" cy="282.6" r="2.8" fill="#F59E0B"/>
+<circle cx="851.7" cy="284.0" r="2.8" fill="#F59E0B"/>
+<circle cx="863.3" cy="285.3" r="2.8" fill="#F59E0B"/>
+<circle cx="875.0" cy="286.5" r="2.8" fill="#F59E0B"/>
+<circle cx="886.7" cy="287.6" r="2.8" fill="#F59E0B"/>
+<circle cx="898.3" cy="288.7" r="2.8" fill="#F59E0B"/>
+<circle cx="910.0" cy="289.7" r="2.8" fill="#F59E0B"/>
+<circle cx="921.7" cy="290.6" r="2.8" fill="#F59E0B"/>
+<circle cx="933.3" cy="291.4" r="2.8" fill="#F59E0B"/>
+<circle cx="945.0" cy="292.2" r="2.8" fill="#F59E0B"/>
+<circle cx="956.7" cy="292.9" r="2.8" fill="#F59E0B"/>
+<circle cx="968.3" cy="293.6" r="2.8" fill="#F59E0B"/>
+<circle cx="980.0" cy="294.1" r="2.8" fill="#F59E0B"/>
+<circle cx="991.7" cy="294.7" r="2.8" fill="#F59E0B"/>
+<circle cx="1003.3" cy="295.2" r="2.8" fill="#F59E0B"/>
+<circle cx="1015.0" cy="295.6" r="2.8" fill="#F59E0B"/>
+<circle cx="1026.7" cy="296.0" r="2.8" fill="#F59E0B"/>
+<circle cx="1038.3" cy="296.3" r="2.8" fill="#F59E0B"/>
+<circle cx="1050.0" cy="296.6" r="2.8" fill="#F59E0B"/>
+<circle cx="1061.7" cy="296.9" r="2.8" fill="#F59E0B"/>
+<circle cx="1073.3" cy="297.2" r="2.8" fill="#F59E0B"/>
+<circle cx="1085.0" cy="297.4" r="2.8" fill="#F59E0B"/>
+<circle cx="1096.7" cy="297.6" r="2.8" fill="#F59E0B"/>
+<circle cx="1108.3" cy="297.7" r="2.8" fill="#F59E0B"/>
+<circle cx="1120.0" cy="297.9" r="2.8" fill="#F59E0B"/>
+<rect x="640" y="335" width="505" height="110" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="655" y="353" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#10B981">α = 40: just right, 7 steps</text>
+<line x1="665" y1="427.0" x2="1120" y2="427.0" stroke="#94A3B8" stroke-dasharray="4,3"/>
+<polyline points="665.0,382.2 676.7,400.4 688.3,414.9 700.0,423.8 711.7,426.7 723.3,427.0 735.0,427.0 746.7,427.0" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="665.0" cy="382.2" r="2.8" fill="#10B981"/>
+<circle cx="676.7" cy="400.4" r="2.8" fill="#10B981"/>
+<circle cx="688.3" cy="414.9" r="2.8" fill="#10B981"/>
+<circle cx="700.0" cy="423.8" r="2.8" fill="#10B981"/>
+<circle cx="711.7" cy="426.7" r="2.8" fill="#10B981"/>
+<circle cx="723.3" cy="427.0" r="2.8" fill="#10B981"/>
+<circle cx="735.0" cy="427.0" r="2.8" fill="#10B981"/>
+<circle cx="746.7" cy="427.0" r="2.8" fill="#10B981"/>
+<rect x="640" y="463" width="505" height="110" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<text x="655" y="481" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#8B5CF6">α = 90: too large, keeps bouncing</text>
+<line x1="665" y1="555.0" x2="1120" y2="555.0" stroke="#94A3B8" stroke-dasharray="4,3"/>
+<polyline points="665.0,510.2 676.7,551.2 688.3,558.9 700.0,548.8 711.7,560.6 723.3,545.2 735.0,562.3 746.7,541.1 758.3,563.1 770.0,538.8 781.7,563.2 793.3,538.5 805.0,563.2 816.7,538.5 828.3,563.2 840.0,538.5 851.7,563.2 863.3,538.5 875.0,563.2 886.7,538.5 898.3,563.2 910.0,538.5 921.7,563.2 933.3,538.5 945.0,563.2 956.7,538.5 968.3,563.2 980.0,538.5 991.7,563.2 1003.3,538.5 1015.0,563.2 1026.7,538.5 1038.3,563.2 1050.0,538.5 1061.7,563.2 1073.3,538.5 1085.0,563.2 1096.7,538.5 1108.3,563.2 1120.0,538.5" fill="none" stroke="#8B5CF6" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="665.0" cy="510.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="676.7" cy="551.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="688.3" cy="558.9" r="2.8" fill="#8B5CF6"/>
+<circle cx="700.0" cy="548.8" r="2.8" fill="#8B5CF6"/>
+<circle cx="711.7" cy="560.6" r="2.8" fill="#8B5CF6"/>
+<circle cx="723.3" cy="545.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="735.0" cy="562.3" r="2.8" fill="#8B5CF6"/>
+<circle cx="746.7" cy="541.1" r="2.8" fill="#8B5CF6"/>
+<circle cx="758.3" cy="563.1" r="2.8" fill="#8B5CF6"/>
+<circle cx="770.0" cy="538.8" r="2.8" fill="#8B5CF6"/>
+<circle cx="781.7" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="793.3" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="805.0" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="816.7" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="828.3" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="840.0" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="851.7" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="863.3" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="875.0" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="886.7" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="898.3" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="910.0" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="921.7" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="933.3" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="945.0" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="956.7" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="968.3" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="980.0" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="991.7" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1003.3" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="1015.0" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1026.7" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="1038.3" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1050.0" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="1061.7" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1073.3" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="1085.0" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1096.7" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<circle cx="1108.3" cy="563.2" r="2.8" fill="#8B5CF6"/>
+<circle cx="1120.0" cy="538.5" r="2.8" fill="#8B5CF6"/>
+<rect x="35" y="632" width="1130" height="1" fill="#CBD5E1"/><text x="600" y="657" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569" text-anchor="middle">Example: EOQ inventory cost (D = 1,000, S = 50, H = 4). The exact optimum is Q* = 158.11.</text><metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpkZDE2MzhkMy02NDAzLTQ2MjItYTVmNy1kMzEzYmE4MTFkMGQAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaENf+6oMssxCncBKhNa7ACgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1MTgzZGJiZi0wNWNkLTRmOWItOGJjMi1kODg4NTNhMDIxZWRscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNodKokqHn0HFJx9Rm337vs/QAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggiYK/dXjhsDqbiqjKuBVggNATV889tNgOPhHwHWa55L2kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaErvpUhTc35CiLHROSN2eAUAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIInVNJcnJS7sQzI3Pk+1QSHjQre6ehKkaGan8ml+W4blZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTeaZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmRkMTYzOGQzLTY0MDMtNDYyMi1hNWY3LWQzMTNiYTgxMWQwZC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQwY2I2NmU3LTliYWUtNDdlNy05ZGZiLWE3MGRkZDA1NTEyM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCJgr91eOGwOpuKqMq4FWCA0BNXzz202A4+EfAdZrnkvaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggjZSnlkXYPtS27VMIm8nEVNLTRh00m6t/0iv/MuXebtWiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggT6KC27x8hPHLFS36rc6+5cTApvL6Z/fMNrkjnwhjt4p0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQHxUrnJWYToZbL/m2R8m1exTRw8qFXXnHJ8Chd2bAs7ELUTzUtUdFNmcIZeejwcLB6pnq0E17d+IFnIQlXO4Fm8=</c2pa:manifest></metadata></svg>
