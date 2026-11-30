@@ -67,7 +67,7 @@ Jika langkah terlalu kecil, metode menjadi sangat lambat. Jika terlalu besar, la
 | ---: | :--- | :--- |
 | 5 | 124 langkah | Sampai di dasar, tetapi lambat |
 | 40 | 7 langkah | Pas |
-| 90 | Tidak berhenti | Berayun bolak-balik antara Q ≈ 132 dan Q ≈ 210 |
+| 90 | Tidak berhenti | Melompat bolak-balik antara Q ≈ 132 dan Q ≈ 210 |
 
 Karena itu ukuran langkah sering disesuaikan selama proses berjalan.
 
