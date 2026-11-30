@@ -27,7 +27,7 @@ latest_posts:
 <script src="{{ '/assets/js/lang-switch.js' | relative_url }}?v=1" data-lang="en" data-alt="{{ '/id/' | relative_url }}" defer></script>
 
 <script src="{{ '/assets/js/wos-icon.js' | relative_url }}?v=4" defer></script>
-<script src="{{ '/assets/js/pub-links.js' | relative_url }}?v=4" defer></script>
+<script src="{{ '/assets/js/pub-links.js' | relative_url }}?v=5" defer></script>
 
 ## Biographical notes
 

@@ -9,6 +9,10 @@
   var WOS = {
     prakoso2026nesting: "https://www.webofscience.com/wos/woscc/full-record/WOS:001928820200001"
   };
+  // Scopus records, keyed by bibliography entry id.
+  var SCOPUS = {
+    prakoso2026nesting: "https://www.scopus.com/pages/publications/105056441093?origin=resultslist"
+  };
   // Journal home pages, keyed by journal name as shown in the entry.
   var JOURNALS = {
     "Rapid Prototyping Journal": "https://www.emerald.com/rpj"
@@ -82,6 +86,24 @@
       });
       linksBox.insertBefore(w, pdfLink);
       linksBox.insertBefore(document.createTextNode(" "), pdfLink);
+    }
+
+    var scopusUrl = entry && SCOPUS[entry.id];
+    if (scopusUrl && linksBox && !linksBox.querySelector(".scopus-btn")) {
+      var sc = document.createElement("a");
+      sc.className = "btn btn-sm z-depth-0 scopus-btn";
+      sc.setAttribute("role", "button");
+      sc.href = scopusUrl;
+      sc.target = "_blank";
+      sc.rel = "external nofollow noopener";
+      sc.textContent = "Scopus";
+      sc.title = id ? "Lihat di Scopus" : "View on Scopus";
+      var pdfLink2 = null;
+      linksBox.querySelectorAll("a[href]").forEach(function (x) {
+        if (/\.pdf([?#]|$)/i.test(x.getAttribute("href"))) pdfLink2 = x;
+      });
+      linksBox.insertBefore(sc, pdfLink2);
+      linksBox.insertBefore(document.createTextNode(" "), pdfLink2);
     }
 
     links.forEach(function (btn) {
