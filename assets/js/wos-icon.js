@@ -4,8 +4,7 @@
   if (!box || box.querySelector(".extra-icon")) return;
   var icons = [
     { cls: "wos-icon", glyph: "wos-icon-glyph", title: "Web of Science", href: "https://www.webofscience.com/wos/author/record/RKP-4603-2026" },
-    /* TODO: replace with the personal Scopus author profile URL once the Scopus Author ID exists */
-    { cls: "scopus-icon", glyph: "scopus-icon-glyph", title: "Scopus", href: "https://www.scopus.com/" },
+    { cls: "scopus-icon", glyph: "scopus-icon-glyph", title: "Scopus", href: "https://www.scopus.com/authid/detail.uri?authorId=61056174100" },
     { cls: "researchgate-icon", glyph: "researchgate-icon-glyph", title: "ResearchGate", href: "https://www.researchgate.net/profile/Galih-Prakoso-7" },
   ];
   var last = box.querySelector('a[href*="scholar.google"]');
