@@ -8,7 +8,7 @@ middle_name:
 last_name: Prakoso
 email: 445109312@student.ksu.edu.sa
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic website of Galih Prakoso, PhD candidate in Industrial Engineering at King Saud University and lecturer at Politeknik Industri Furnitur dan Pengolahan Kayu.
+  Personal academic website of Galih Prakoso, PhD candidate in Industrial Engineering at King Saud University and lecturer at Politeknik Industri Furnitur dan Pengolahan Kayu, Ministry of Industry of the Republic of Indonesia.
 footer_text: >
   © Galih Prakoso. Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/al-folio/al-folio" target="_blank">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.

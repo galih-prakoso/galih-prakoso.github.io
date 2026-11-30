@@ -2,7 +2,7 @@
 layout: about
 title: about
 permalink: /
-subtitle: PhD Candidate in Industrial Engineering, King Saud University · Lecturer, Politeknik Industri Furnitur dan Pengolahan Kayu, Kementerian Perindustrian Republik Indonesia
+subtitle: PhD Candidate in Industrial Engineering, King Saud University · Lecturer, Politeknik Industri Furnitur dan Pengolahan Kayu, Ministry of Industry of the Republic of Indonesia
 
 profile:
   align: right
