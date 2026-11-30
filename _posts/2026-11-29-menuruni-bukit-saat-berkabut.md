@@ -81,7 +81,7 @@ Gradient descent hanya mengetahui kemiringan di sekitarnya. Pada masalah convex 
 
 ### Lalu Apa Gunanya?
 
-Ada tiga pelajaran praktis. Pertama, gradient descent hanya membutuhkan titik awal dan kemiringan, sehingga mudah diterapkan. Kedua, ukuran langkah perlu diuji agar tidak terlalu lambat dan tidak berayun. Ketiga, periksa dulu jenis masalahnya: pada masalah convex hasilnya bisa dipercaya, sedangkan pada masalah lain sebaiknya jalankan dari beberapa titik awal.
+Ada tiga pelajaran praktis. Pertama, gradient descent hanya membutuhkan titik awal dan kemiringan, sehingga mudah diterapkan. Kedua, ukuran langkah perlu diuji agar tidak terlalu lambat dan tidak terlalu besar sehingga titik terus melompat bolak-balik melewati titik minimum. Ketiga, periksa dulu jenis masalahnya: pada masalah convex hasilnya bisa dipercaya, sedangkan pada masalah lain sebaiknya jalankan dari beberapa titik awal.
 
 ---
 
