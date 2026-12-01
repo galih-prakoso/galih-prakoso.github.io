@@ -51,7 +51,7 @@ Setiap kali harga turun, biaya total ikut turun secara mendadak. Kurvanya menjad
 Gradient descent dijalankan dari lima titik awal berbeda (100, 200, 300, 500, 700). Semuanya berakhir di $$Q = 158{,}11$$, yaitu jawaban EOQ tanpa diskon. Tidak ada pesan kesalahan. Metode ini menyusuri bagian kurva yang mulus dan berhenti di dasar lekukan terdekat, tanpa mengetahui bahwa ada pilihan yang jauh lebih murah di seberang lompatan.
 
 | Pilihan Q | Total biaya (USD) |
-| ---: | ---: |
+| :--- | :--- |
 | 158 (jawaban metode klasik) | 10.632,46 |
 | 250 | 10.200,00 |
 | 400 (terbaik) | 9.925,00 |

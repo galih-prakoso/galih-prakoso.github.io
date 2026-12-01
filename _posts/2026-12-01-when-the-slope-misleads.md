@@ -48,7 +48,7 @@ Each time the price drops, the total cost drops abruptly. The curve becomes jagg
 Gradient descent was run from five different starting points (100, 200, 300, 500, 700). All of them ended at $$Q = 158.11$$, the EOQ answer without discounts. There is no error message. The method follows the smooth part of the curve and stops at the bottom of the nearest dip, unaware that a much cheaper option lies across the jump.
 
 | Choice of Q | Total cost (USD) |
-| ---: | ---: |
+| :--- | :--- |
 | 158 (classical answer) | 10,632.46 |
 | 250 | 10,200.00 |
 | 400 (best) | 9,925.00 |
