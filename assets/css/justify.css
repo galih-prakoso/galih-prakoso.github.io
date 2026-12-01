@@ -104,3 +104,8 @@ html[data-theme="dark"] .navbar-brand.title::before { background-image: url("../
 .affil .s2 { grid-column: span 2; } .affil .s3 { grid-column: span 3; } .affil .s4 { grid-column: span 4; } .affil .s6 { grid-column: span 6; }
 .affil img { display: block; width: auto; height: auto; max-width: 100%; max-height: 3.6rem; object-fit: contain; }
 .affil .s3 img { max-height: 4.2rem; }
+/* wide screens: put the logos in the empty margin right of the profile column (space also reserved for a topic list later) */
+@media (min-width: 1440px) {
+  .profile { position: relative; }
+  .profile .affil { position: absolute; top: 0; left: 100%; width: 220px; margin: 0 0 0 1.5rem; }
+}
