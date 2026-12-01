@@ -23,7 +23,7 @@ latest_posts:
   enabled: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=18">
+<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=19">
 
 <style>
 .post-header .post-title::before { content: ""; display: inline-block; width: 3.8rem; height: 3.8rem; margin-right: 0.8rem; vertical-align: -1rem; background: url("{{ '/assets/img/logo/gp-logo.svg' | relative_url }}") center / contain no-repeat; }
