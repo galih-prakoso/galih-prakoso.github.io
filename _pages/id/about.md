@@ -25,6 +25,11 @@ latest_posts:
 
 <link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=17">
 
+<style>
+.post-header .post-title::before { content: ""; display: inline-block; width: 3.8rem; height: 3.8rem; margin-right: 0.8rem; vertical-align: -1rem; background: url("{{ '/assets/img/logo/gp-logo.svg' | relative_url }}") center / contain no-repeat; }
+html[data-theme="dark"] .post-header .post-title::before { background-image: url("{{ '/assets/img/logo/gp-logo-on-dark.svg' | relative_url }}"); }
+</style>
+
 <script src="{{ '/assets/js/lang-switch.js' | relative_url }}?v=1" data-lang="id" data-alt="{{ '/' | relative_url }}" defer></script>
 
 <script src="{{ '/assets/js/wos-icon.js' | relative_url }}?v=4" defer></script>
@@ -46,7 +51,3 @@ Selain mengajar dan menempuh studi doktoral, saya memegang sertifikasi profesi n
 
 - Email: [445109312@student.ksu.edu.sa](mailto:445109312@student.ksu.edu.sa) · [galih.prakoso@poltek-furnitur.ac.id](mailto:galih.prakoso@poltek-furnitur.ac.id)
 - [ORCID](https://orcid.org/0009-0006-1962-5336) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=yG2JbOAAAAAJ) · [Web of Science](https://www.webofscience.com/wos/author/record/RKP-4603-2026) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=61056174100) · [ResearchGate](https://www.researchgate.net/profile/Galih-Prakoso-7) · [LinkedIn](https://www.linkedin.com/in/galih-prakoso-255bb756/)
-
-## Logo
-
-<p style="display:flex;align-items:center;gap:16px;margin:0"><a href="{{ '/logo/' | relative_url }}"><img src="{{ '/assets/img/logo/gp-logo.svg' | relative_url }}" alt="Logo Galih Prakoso" style="height:72px;width:72px"></a><span>Lambang GP: empat balok tersusun rapat, terinspirasi dari nesting dan batch scheduling. <a href="{{ '/logo/' | relative_url }}">Logo dan standar penggunaan</a></span></p>
