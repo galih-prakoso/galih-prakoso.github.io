@@ -1,7 +1,7 @@
 ---
 layout: post
 lang: id
-title: "Ketika Kemiringan Tidak Bisa Diandalkan: Saat Metode Klasik Gagal"
+title: "Ketika Gradient Descent Tidak Bisa Diandalkan: Saat Metode Klasik Gagal"
 date: 2026-12-01 12:00:00 +0300
 description: "Optimasi di Teknik Industri, Hari #9: mengapa metode berbasis kemiringan bisa gagal pada diskon volume, dan apa yang bisa dilakukan."
 og_image: /assets/img/blog/optimization-day-9-id.png
