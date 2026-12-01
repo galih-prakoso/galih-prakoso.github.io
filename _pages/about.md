@@ -11,6 +11,7 @@ profile:
   more_info: >
     <p>King Saud University</p>
     <p>Riyadh, Saudi Arabia</p>
+    <div class="affil"><a class="s4" href="https://kemenperin.go.id" target="_blank" rel="noopener" title="Ministry of Industry of the Republic of Indonesia"><img src="/assets/img/affiliations/kemenperin-en.png" alt="Ministry of Industry of the Republic of Indonesia" loading="lazy"></a><a class="s2" href="https://poltek-furnitur.ac.id" target="_blank" rel="noopener" title="Politeknik Industri Furnitur dan Pengolahan Kayu Kendal"><img src="/assets/img/affiliations/poltek-kendal.png" alt="Politeknik Industri Furnitur dan Pengolahan Kayu Kendal" loading="lazy"></a><a class="s6" href="https://ksu.edu.sa" target="_blank" rel="noopener" title="King Saud University"><img src="/assets/img/affiliations/ksu.png" alt="King Saud University" loading="lazy"></a><a class="s3" href="https://mercubuana.ac.id" target="_blank" rel="noopener" title="Universitas Mercu Buana"><img src="/assets/img/affiliations/mercu-buana.png" alt="Universitas Mercu Buana" loading="lazy"></a><a class="s3" href="https://president.ac.id" target="_blank" rel="noopener" title="President University"><img src="/assets/img/affiliations/president-university.png" alt="President University" loading="lazy"></a><a class="s3" href="https://smkmikael.sch.id" target="_blank" rel="noopener" title="SMK Katolik St. Mikael Surakarta"><img src="/assets/img/affiliations/smk-mikael.png" alt="SMK Katolik St. Mikael Surakarta" loading="lazy"></a><span class="s3" title="SMP Negeri 6 Surakarta"><img src="/assets/img/affiliations/smpn6-surakarta.png" alt="SMP Negeri 6 Surakarta" loading="lazy"></span></div>
 
 selected_papers: true
 social: true
@@ -22,7 +23,7 @@ latest_posts:
   enabled: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=17">
+<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=18">
 
 <style>
 .post-header .post-title::before { content: ""; display: inline-block; width: 3.8rem; height: 3.8rem; margin-right: 0.8rem; vertical-align: -1rem; background: url("{{ '/assets/img/logo/gp-logo.svg' | relative_url }}") center / contain no-repeat; }
