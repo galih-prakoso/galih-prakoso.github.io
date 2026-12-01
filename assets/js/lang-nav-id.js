@@ -30,6 +30,11 @@
           var m = a.childNodes[j];
           if (m.nodeType === 3 && /language/i.test(m.nodeValue)) { m.nodeValue = m.nodeValue.replace(/language/i, "bahasa"); break; }
         }
+      } else if (isToggle && /^\s*more\s*$/i.test(a.textContent)) {
+        for (var k = 0; k < a.childNodes.length; k++) {
+          var q = a.childNodes[k];
+          if (q.nodeType === 3 && /more/i.test(q.nodeValue)) { q.nodeValue = q.nodeValue.replace(/more/i, "lainnya"); break; }
+        }
       }
     });
     var brand = document.querySelector("a.navbar-brand");

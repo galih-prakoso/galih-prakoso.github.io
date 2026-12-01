@@ -41,3 +41,7 @@ Alongside my teaching and doctoral research, I hold national professional certif
 
 - Email: [445109312@student.ksu.edu.sa](mailto:445109312@student.ksu.edu.sa) · [galih.prakoso@poltek-furnitur.ac.id](mailto:galih.prakoso@poltek-furnitur.ac.id)
 - [ORCID](https://orcid.org/0009-0006-1962-5336) · [Google Scholar](https://scholar.google.com/citations?hl=en&user=yG2JbOAAAAAJ) · [Web of Science](https://www.webofscience.com/wos/author/record/RKP-4603-2026) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=61056174100) · [ResearchGate](https://www.researchgate.net/profile/Galih-Prakoso-7) · [LinkedIn](https://www.linkedin.com/in/galih-prakoso-255bb756/)
+
+## Logo
+
+<p style="display:flex;align-items:center;gap:16px;margin:0"><a href="{{ '/logo/' | relative_url }}"><img src="{{ '/assets/img/logo/gp-logo.svg' | relative_url }}" alt="Logo Galih Prakoso" style="height:72px;width:72px"></a><span>The GP mark: four tightly packed blocks, inspired by nesting and batch scheduling. <a href="{{ '/logo/' | relative_url }}">Logo and usage standards</a></span></p>
