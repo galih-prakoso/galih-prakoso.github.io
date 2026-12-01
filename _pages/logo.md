@@ -6,6 +6,8 @@ description: Logo and usage standards for Galih Prakoso.
 nav: false
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=17">
+
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <p>Standar penggunaan logo · <em>Logo usage standards</em>. Logo berupa susunan nesting empat bidang dengan huruf G dan P, mengacu pada penelitian nesting dan batch scheduling.</p>
 <h2 style="margin-top:36px">1. Logo utama · Primary</h2>

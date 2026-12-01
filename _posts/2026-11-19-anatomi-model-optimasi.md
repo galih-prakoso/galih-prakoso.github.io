@@ -12,7 +12,7 @@ giscus_comments: false
 related_posts: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=16">
+<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=17">
 
 <script src="{{ '/assets/js/lang-switch.js' | relative_url }}?v=1" data-lang="id" defer></script>
 

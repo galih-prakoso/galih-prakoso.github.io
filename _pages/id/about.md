@@ -23,7 +23,7 @@ latest_posts:
   enabled: false
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=12">
+<link rel="stylesheet" href="{{ '/assets/css/justify.css' | relative_url }}?v=17">
 
 <script src="{{ '/assets/js/lang-switch.js' | relative_url }}?v=1" data-lang="id" data-alt="{{ '/' | relative_url }}" defer></script>
 
