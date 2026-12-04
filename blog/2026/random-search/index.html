@@ -1,0 +1,123 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="QIPtNW0cEDzwKXNR7Sw7TFnL_nua1KNkrnMem6d8dOs"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Searching Without a Slope: Random Search | Galih Prakoso </title> <meta name="author" content="Galih Prakoso"> <meta name="description" content="Optimization in Industrial Engineering, Day #10: random search, the simplest method that needs no slope, with its strengths and limits."> <meta name="keywords" content="additive manufacturing, FDM, batch scheduling, nesting, industrial engineering, King Saud University"> <meta property="og:site_name" content="Galih Prakoso"> <meta property="og:type" content="article"> <meta property="og:title" content="Galih Prakoso | Searching Without a Slope: Random Search"> <meta property="og:url" content="https://galih-prakoso.github.io/blog/2026/random-search/"> <meta property="og:description" content="Optimization in Industrial Engineering, Day #10: random search, the simplest method that needs no slope, with its strengths and limits."> <meta property="og:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-10-en.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Searching Without a Slope: Random Search"> <meta name="twitter:description" content="Optimization in Industrial Engineering, Day #10: random search, the simplest method that needs no slope, with its strengths and limits."> <meta name="twitter:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-10-en.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/logo/gp-favicon.svg?v=b9c223baa0d35120c37f957e73e051dc"> <link rel="apple-touch-icon" href="/assets/img/logo/gp-apple-touch-icon.png?v=f63d152c5eda915eb3505615bae7d398"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://galih-prakoso.github.io/blog/2026/random-search/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Galih</span> Prakoso </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/blog/">writing <span class="sr-only">(current)</span> </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">language </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/">English</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/id/">Bahasa Indonesia</a> </div> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">more </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/logo/">Logo</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Searching Without a Slope: Random Search</h1> <p class="post-meta"> Created on December 04, 2026 </p> <p class="post-tags"> <a href="/blog/2026"> <i class="fa-solid fa-calendar fa-sm"></i> 2026 </a>   ·   <a href="/blog/tag/optimization"> <i class="fa-solid fa-hashtag fa-sm"></i> optimization</a>   <a href="/blog/tag/random-search"> <i class="fa-solid fa-hashtag fa-sm"></i> random-search</a>   <a href="/blog/tag/volume-discount"> <i class="fa-solid fa-hashtag fa-sm"></i> volume-discount</a>   <a href="/blog/tag/eoq"> <i class="fa-solid fa-hashtag fa-sm"></i> eoq</a>   <a href="/blog/tag/industrial-engineering"> <i class="fa-solid fa-hashtag fa-sm"></i> industrial-engineering</a>   ·   <a href="/blog/category/optimization-series"> <i class="fa-solid fa-tag fa-sm"></i> optimization-series</a> </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/justify.css?v=19"> <script src="/assets/js/lang-switch.js?v=1" data-lang="en" defer></script> <script src="/assets/js/img-zoom.js?v=1" defer></script> <script src="/assets/js/post-edit.js?v=1" data-src="_posts/2026-12-04-random-search-without-a-slope.md" defer></script> <script src="/assets/js/series-nav.js?v=1" defer></script> <script src="/assets/js/share-buttons.js?v=4" defer></script> <script src="/assets/js/code-view.js?v=1" defer></script> <p><em>Series: Optimization in Industrial Engineering, Day #10. Topic: Random Search</em> · <a href="/id/tulisan/2026/pencarian-acak/">Baca dalam Bahasa Indonesia</a></p> <p><a href="/blog/2026/classical-methods-fail/">Day #9</a> showed that gradient descent stops at the wrong answer when the cost curve is jagged. This post looks at the simplest method that needs no slope at all: random search.</p> <h3 id="the-idea">The Idea</h3> <p>To find the cheapest food stall in a city, someone could try a few stalls picked at random and remember the lowest price seen so far. No map or directions are needed, and the more stalls are tried, the better the chance of finding a cheap one.</p> <p>Random search works the same way. It has three steps: define the range of values that may be chosen, set the number of trials (iterations), and then repeat three actions: draw a value, compute its cost, and keep the best value found so far. Because it only needs the value of the objective function, it does not care whether the curve is smooth or jagged. Cuevas et al. introduce it as the first method for the volume-discount problem, and as the foundation for more advanced methods.</p> <h3 id="example-johns-shop-again">Example: John’s Shop Again</h3> <p>The problem is the same as in <a href="/blog/2026/classical-methods-fail/">Day #9</a>: \(D = 1{,}000\), \(S = 50\), \(H = 4\), with a price of 10 USD per unit for orders below 250, 9.5 USD for 250 to 399, and 9 USD for 400 or more. The order quantity \(Q\) is a whole number from 1 to 800.</p> <p>In one run of 50 draws, the best value changed six times: from \(Q = 671\) (cost 10,416.52 USD) on the first draw, then \(Q = 332\), 268, 481, and 447, to \(Q = 409\) on draw 44 with a cost of 9,940.25 USD. That is only 0.15% above the best answer (\(Q = 400\), 9,925 USD) and about 6.5% cheaper than the gradient descent answer (\(Q = 158\), 10,632.46 USD). Not a single step used a slope.</p> <p>The stored best cost can only go down or stay the same. A worse draw is ignored, and a better draw replaces the stored value. The final result is therefore never worse than the first draw, and the more draws are made, the smaller the chance of missing the cheap area.</p> <p><img src="/assets/img/blog/optimization-day-10-en.svg" alt="One run of random search on a jagged cost curve, and the success rate by number of draws" style="max-width: 100%; height: auto; display: block; margin: 1rem auto 0.25rem;"></p> <p style="text-align: center;"><em>Figure 1. Left: 50 random draws on the cost curve. Right: how often the result lands close to the best value.</em></p> <h3 id="how-reliable-is-it">How Reliable Is It?</h3> <p>A single run can be lucky or unlucky, so the search was repeated 100,000 times for each number of draws.</p> <table> <thead> <tr> <th style="text-align: left">Number of draws</th> <th style="text-align: left">Mean best cost (USD)</th> <th style="text-align: left">Result within 1% of best</th> <th style="text-align: left">Exactly Q = 400</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">10</td> <td style="text-align: left">10,044.25</td> <td style="text-align: left">53.3%</td> <td style="text-align: left">1.3%</td> </tr> <tr> <td style="text-align: left">25</td> <td style="text-align: left">9,977.23</td> <td style="text-align: left">84.6%</td> <td style="text-align: left">3.1%</td> </tr> <tr> <td style="text-align: left">50</td> <td style="text-align: left">9,950.96</td> <td style="text-align: left">97.6%</td> <td style="text-align: left">6.1%</td> </tr> <tr> <td style="text-align: left">100</td> <td style="text-align: left">9,937.67</td> <td style="text-align: left">99.9%</td> <td style="text-align: left">11.8%</td> </tr> <tr> <td style="text-align: left">200</td> <td style="text-align: left">9,930.94</td> <td style="text-align: left">100.0%</td> <td style="text-align: left">22.0%</td> </tr> <tr> <td style="text-align: left">400</td> <td style="text-align: left">9,927.59</td> <td style="text-align: left">100.0%</td> <td style="text-align: left">39.7%</td> </tr> </tbody> </table> <p>The explanation is simple. Of the 800 values of Q, 58 values (Q = 400 to 457) have a cost within 1% of the best, so one draw has a 7.25% chance of landing in that area. With 50 draws, the chance that at least one lands there is already about 98%. Hitting exactly Q = 400, on the other hand, has only a 1-in-800 chance per draw, so it reaches only about 40% after 400 draws.</p> <p>Random search quickly gives a good answer, but it does not guarantee the exact one. In this experiment, even 10 draws almost always beat the Q = 158 from gradient descent.</p> <h3 id="its-limits">Its Limits</h3> <p>There are two limits. First, every draw is independent: earlier results are not used to choose later draws. Every value in the range has the same chance of being picked, so the search keeps spreading across the whole range, including areas that are already clearly expensive.</p> <p>Second, the search space grows very fast as variables are added. One variable with 800 choices has only 800 combinations. Two variables give 640,000 combinations, three give 512 million, and five give about 3.3 × 10<sup>14</sup>. In John’s example, checking all 800 values of Q is actually cheaper than making 400 draws. Random search only becomes truly useful when the search space is too large to check completely. Cuevas et al. also mention variants such as local random search and adaptive random search, which use information from earlier iterations and will be covered in the coming posts.</p> <h3 id="so-what-is-it-for">So What Is It For?</h3> <p>There are three practical lessons. First, random search is a good baseline: if a more complicated method cannot beat random draws, something needs checking. Second, it is not disturbed by cost functions that are jagged, tiered, or given as tables, because it only needs the cost value. Third, the number of draws determines the quality of the result, so it should be set according to the available time and computing resources.</p> <hr> <h3 id="python-script">Python Script</h3> <p>John’s example in this post can be reproduced with the Python script below. It prints one run step by step, repeats the search 100,000 times for several numbers of draws, computes the size of the search space, and plots the result. It requires Python 3.9+ with <code class="language-plaintext highlighter-rouge">numpy</code> and <code class="language-plaintext highlighter-rouge">matplotlib</code>. The script carries the author’s copyright notice (© 2026 Galih Prakoso, MIT License), which must remain in every copy or modification.</p> <div class="code-view" data-src="/assets/code/day-10-random-search.py"><a href="/assets/code/day-10-random-search.py">day-10-random-search.py</a></div> <hr> <h3 id="references">References</h3> <p>Cuevas, E., Rosas Caro, J. C., Alejo Reyes, A., González Ayala, P., &amp; Rodriguez, A. (2025). <em>Optimization in Industrial Engineering: From Classical Methods to Modern Metaheuristics with MATLAB Applications</em> (Chapter 2, Section 2.7: The Random Search Algorithm, pp. 35–37). Springer Nature.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Galih Prakoso. © Galih Prakoso. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/al-folio/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "Peer-reviewed publications in reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-writing",
+          title: "writing",
+          description: "Daily notes and articles on optimization, industrial engineering, and manufacturing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "dropdown-english",
+              title: "English",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/";
+              },
+            },{id: "dropdown-bahasa-indonesia",
+              title: "Bahasa Indonesia",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/id/";
+              },
+            },{id: "dropdown-logo",
+              title: "Logo",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/logo/";
+              },
+            },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%34%34%35%31%30%39%33%31%32@%73%74%75%64%65%6E%74.%6B%73%75.%65%64%75.%73%61", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0006-1962-5336", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=yG2JbOAAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/galih-prakoso-255bb756", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>

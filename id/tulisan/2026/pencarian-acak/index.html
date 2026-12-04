@@ -1,0 +1,123 @@
+<!DOCTYPE html> <html lang="id"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="QIPtNW0cEDzwKXNR7Sw7TFnL_nua1KNkrnMem6d8dOs"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Mencari Solusi Tanpa Kemiringan: Pencarian Acak (Random Search) | Galih Prakoso </title> <meta name="author" content="Galih Prakoso"> <meta name="description" content="Optimasi di Teknik Industri, Hari #10: pencarian acak, metode paling sederhana yang tidak memerlukan kemiringan, beserta kelebihan dan batasannya."> <meta name="keywords" content="additive manufacturing, FDM, batch scheduling, nesting, industrial engineering, King Saud University"> <meta property="og:site_name" content="Galih Prakoso"> <meta property="og:type" content="website"> <meta property="og:title" content="Galih Prakoso | Mencari Solusi Tanpa Kemiringan: Pencarian Acak (Random Search)"> <meta property="og:url" content="https://galih-prakoso.github.io/id/tulisan/2026/pencarian-acak/"> <meta property="og:description" content="Optimasi di Teknik Industri, Hari #10: pencarian acak, metode paling sederhana yang tidak memerlukan kemiringan, beserta kelebihan dan batasannya."> <meta property="og:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-10-id.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Mencari Solusi Tanpa Kemiringan: Pencarian Acak (Random Search)"> <meta name="twitter:description" content="Optimasi di Teknik Industri, Hari #10: pencarian acak, metode paling sederhana yang tidak memerlukan kemiringan, beserta kelebihan dan batasannya."> <meta name="twitter:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-10-id.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/logo/gp-favicon.svg?v=b9c223baa0d35120c37f957e73e051dc"> <link rel="apple-touch-icon" href="/assets/img/logo/gp-apple-touch-icon.png?v=f63d152c5eda915eb3505615bae7d398"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://galih-prakoso.github.io/id/tulisan/2026/pencarian-acak/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Galih</span> Prakoso </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">writing </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">language </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/">English</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/id/">Bahasa Indonesia</a> </div> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">more </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/logo/">Logo</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Mencari Solusi Tanpa Kemiringan: Pencarian Acak (Random Search)</h1> <p class="post-meta"> Created on December 04, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> optimasi   <i class="fa-solid fa-hashtag fa-sm"></i> random-search   <i class="fa-solid fa-hashtag fa-sm"></i> pencarian-acak   <i class="fa-solid fa-hashtag fa-sm"></i> diskon-volume   <i class="fa-solid fa-hashtag fa-sm"></i> eoq   <i class="fa-solid fa-hashtag fa-sm"></i> teknik-industri   ·   <i class="fa-solid fa-tag fa-sm"></i> seri-optimasi </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/justify.css?v=19"> <script src="/assets/js/lang-switch.js?v=1" data-lang="id" defer></script> <script src="/assets/js/img-zoom.js?v=1" defer></script> <script src="/assets/js/post-edit.js?v=1" data-src="_posts/2026-12-04-mencari-tanpa-kemiringan.md" defer></script> <script src="/assets/js/series-nav.js?v=1" defer></script> <script src="/assets/js/share-buttons.js?v=4" defer></script> <script src="/assets/js/code-view.js?v=1" defer></script> <script src="/assets/js/lang-nav-id.js" defer></script> <script src="/assets/js/tag-links.js?v=1" defer></script> <p><em>Seri: Optimasi di Teknik Industri, Hari #10. Topik: Pencarian Acak (Random Search)</em> · <a href="/blog/2026/random-search/">Read in English</a></p> <p><a href="/id/tulisan/2026/metode-klasik-gagal/">Hari #9</a> menunjukkan bahwa gradient descent berhenti di jawaban yang salah ketika kurva biaya bergerigi. Tulisan ini membahas metode paling sederhana yang tidak memerlukan kemiringan sama sekali: pencarian acak.</p> <h3 id="ide-pemikiran">Ide Pemikiran</h3> <p>Sebagai contoh, untuk menemukan warung makan yang paling murah di sebuah kota, seseorang bisa mencoba beberapa warung yang dipilih secara acak, lalu mengingat harga terendah yang pernah ditemui. Tidak diperlukan peta atau petunjuk arah. Semakin banyak warung yang dicoba, semakin besar peluang menemukan yang murah.</p> <p>Pencarian acak bekerja dengan cara yang sama. Langkahnya ada tiga: menentukan rentang nilai yang boleh dipilih, menetapkan jumlah percobaan (iterasi), lalu mengulang undian nilai, menghitung biaya, dan menyimpan nilai terbaik yang sudah ditemukan. Karena hanya membutuhkan nilai fungsi tujuan, metode ini tidak peduli apakah kurvanya mulus atau bergerigi. Cuevas dkk. memperkenalkannya sebagai metode pertama untuk masalah diskon volume, sekaligus dasar bagi metode yang lebih canggih.</p> <h3 id="contoh-kembali-ke-permasalahan-toko-john">Contoh: Kembali ke Permasalahan Toko John</h3> <p>Masalahnya sama dengan <a href="/id/tulisan/2026/metode-klasik-gagal/">Hari #9</a>: \(D = 1.000\), \(S = 50\), \(H = 4\), dengan harga 10 USD per unit untuk pesanan di bawah 250, 9,5 USD untuk 250 sampai 399, dan 9 USD untuk 400 atau lebih. Jumlah pesanan \(Q\) berupa bilangan bulat dari 1 sampai 800.</p> <p>Pada satu kali percobaan dengan 50 undian, nilai terbaik berubah enam kali: dari \(Q = 671\) (biaya 10.416,52 USD) pada undian pertama, lalu \(Q = 332\), 268, 481, dan 447, hingga \(Q = 409\) pada undian ke-44 dengan biaya 9.940,25 USD. Hasil ini hanya 0,15% di atas jawaban terbaik (\(Q = 400\), 9.925 USD), dan sekitar 6,5% lebih murah daripada jawaban gradient descent (\(Q = 158\), 10.632,46 USD). Tidak ada satu pun langkah yang memakai kemiringan.</p> <p>Biaya terbaik yang tersimpan hanya bisa turun atau tetap, tidak pernah naik. Hasil undian yang lebih buruk langsung diabaikan, sedangkan undian yang lebih baik menggantikan nilai yang tersimpan. Karena itu, hasil akhir tidak pernah lebih buruk daripada undian pertama, dan semakin banyak undian, semakin kecil peluang melewatkan area yang murah.</p> <p><img src="/assets/img/blog/optimization-day-10-id.svg" alt="Satu kali pencarian acak pada kurva biaya yang bergerigi, dan peluang keberhasilan menurut jumlah undian" style="max-width: 100%; height: auto; display: block; margin: 1rem auto 0.25rem;"></p> <p style="text-align: center;"><em>Gambar 1. Kiri: 50 undian acak pada kurva biaya. Kanan: seberapa sering hasilnya dekat dengan nilai terbaik.</em></p> <h3 id="seberapa-andal">Seberapa Andal?</h3> <p>Satu kali percobaan bisa beruntung atau sial, sehingga pencarian dengan jumlah undian yang sama diulang 100.000 kali.</p> <table> <thead> <tr> <th style="text-align: left">Jumlah undian</th> <th style="text-align: left">Rata-rata biaya terbaik (USD)</th> <th style="text-align: left">Hasil dalam 1% dari terbaik</th> <th style="text-align: left">Tepat Q = 400</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">10</td> <td style="text-align: left">10.044,25</td> <td style="text-align: left">53,3%</td> <td style="text-align: left">1,3%</td> </tr> <tr> <td style="text-align: left">25</td> <td style="text-align: left">9.977,23</td> <td style="text-align: left">84,6%</td> <td style="text-align: left">3,1%</td> </tr> <tr> <td style="text-align: left">50</td> <td style="text-align: left">9.950,96</td> <td style="text-align: left">97,6%</td> <td style="text-align: left">6,1%</td> </tr> <tr> <td style="text-align: left">100</td> <td style="text-align: left">9.937,67</td> <td style="text-align: left">99,9%</td> <td style="text-align: left">11,8%</td> </tr> <tr> <td style="text-align: left">200</td> <td style="text-align: left">9.930,94</td> <td style="text-align: left">100,0%</td> <td style="text-align: left">22,0%</td> </tr> <tr> <td style="text-align: left">400</td> <td style="text-align: left">9.927,59</td> <td style="text-align: left">100,0%</td> <td style="text-align: left">39,7%</td> </tr> </tbody> </table> <p>Penjelasannya sederhana. Dari 800 nilai Q, ada 58 nilai (Q = 400 sampai 457) yang memiliki biaya dalam 1% dari yang terbaik, sehingga satu undian punya peluang 7,25% untuk berhenti di area tersebut. Dengan 50 undian, peluang paling sedikit satu undian berhenti pada area di sekitar titik optimum sudah sekitar 98%. Sebaliknya, mendapat tepat Q = 400 hanya punya peluang 1 dari 800 per undian, sehingga baru sekitar 40% pada 400 undian.</p> <p>Pencarian acak cepat memberi jawaban yang cukup baik, tetapi tidak menjamin jawaban yang tepat. Dalam percobaan ini, bahkan 10 undian hampir selalu mengalahkan Q = 158 dari gradient descent.</p> <h3 id="batasannya">Batasannya</h3> <p>Ada dua batasan. Pertama, setiap undian bersifat independen: hasil undian sebelumnya tidak dipakai untuk memilih undian berikutnya. Setiap nilai dalam rentang memiliki peluang yang sama untuk terpilih, sehingga pencarian tetap menyebar ke seluruh rentang, termasuk area yang sudah jelas mahal.</p> <p>Kedua, ruang pencarian membesar dengan sangat cepat ketika variabel bertambah. Satu variabel dengan 800 pilihan hanya memiliki 800 kombinasi. Dua variabel menghasilkan 640.000 kombinasi, tiga variabel 512 juta, dan lima variabel sekitar 3,3 × 10<sup>14</sup>. Pada contoh toko John, memeriksa seluruh 800 nilai Q sebenarnya lebih murah daripada 400 undian. Pencarian acak baru benar-benar berguna ketika ruang pencarian terlalu besar untuk diperiksa seluruhnya. Cuevas dkk. juga menyebut varian seperti local random search dan adaptive random search yang memanfaatkan informasi dari iterasi sebelumnya, dan akan dibahas pada tulisan berikutnya.</p> <h3 id="lalu-apa-gunanya">Lalu Apa Gunanya?</h3> <p>Ada tiga pelajaran praktis. Pertama, pencarian acak cocok sebagai pembanding awal: jika metode yang lebih rumit tidak bisa mengalahkan undian acak, ada yang perlu diperiksa. Kedua, metode ini tidak terganggu oleh fungsi biaya yang bergerigi, bertingkat, atau berupa tabel, karena hanya memerlukan nilai biaya. Ketiga, jumlah undian menentukan kualitas hasil, sehingga perlu ditetapkan sesuai batas waktu dan sumber daya komputasi yang tersedia.</p> <hr> <h3 id="script-python">Script Python</h3> <p>Contoh toko John pada tulisan ini dapat direproduksi dengan script Python berikut. Script menampilkan satu kali pencarian langkah demi langkah, mengulang pencarian 100.000 kali untuk berbagai jumlah undian, menghitung ukuran ruang pencarian, lalu menggambar grafiknya. Dibutuhkan Python 3.9+ dengan <code class="language-plaintext highlighter-rouge">numpy</code> dan <code class="language-plaintext highlighter-rouge">matplotlib</code>. Script memuat pernyataan hak cipta penulis (© 2026 Galih Prakoso, MIT License) yang harus tetap disertakan pada setiap salinan atau modifikasi.</p> <div class="code-view" data-src="/assets/code/day-10-random-search.py"><a href="/assets/code/day-10-random-search.py">day-10-random-search.py</a></div> <hr> <h3 id="referensi">Referensi</h3> <p>Cuevas, E., Rosas Caro, J. C., Alejo Reyes, A., González Ayala, P., &amp; Rodriguez, A. (2025). <em>Optimization in Industrial Engineering: From Classical Methods to Modern Metaheuristics with MATLAB Applications</em> (Chapter 2, Section 2.7: The Random Search Algorithm, pp. 35–37). Springer Nature.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Galih Prakoso. © Galih Prakoso. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/al-folio/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "Peer-reviewed publications in reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-writing",
+          title: "writing",
+          description: "Daily notes and articles on optimization, industrial engineering, and manufacturing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "dropdown-english",
+              title: "English",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/";
+              },
+            },{id: "dropdown-bahasa-indonesia",
+              title: "Bahasa Indonesia",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/id/";
+              },
+            },{id: "dropdown-logo",
+              title: "Logo",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/logo/";
+              },
+            },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%34%34%35%31%30%39%33%31%32@%73%74%75%64%65%6E%74.%6B%73%75.%65%64%75.%73%61", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0006-1962-5336", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=yG2JbOAAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/galih-prakoso-255bb756", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
