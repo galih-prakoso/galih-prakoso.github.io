@@ -1,0 +1,123 @@
+<!DOCTYPE html> <html lang="id"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta name="google-site-verification" content="QIPtNW0cEDzwKXNR7Sw7TFnL_nua1KNkrnMem6d8dOs"> <meta http-equiv="Permissions-Policy" content="interest-cohort=()"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Pencarian di Sekitar Titik Terbaik: Local dan Adaptive Random Search | Galih Prakoso </title> <meta name="author" content="Galih Prakoso"> <meta name="description" content="Optimasi di Teknik Industri, Hari #11: local dan adaptive random search, pencarian acak yang memanfaatkan hasil sebelumnya."> <meta name="keywords" content="additive manufacturing, FDM, batch scheduling, nesting, industrial engineering, King Saud University"> <meta property="og:site_name" content="Galih Prakoso"> <meta property="og:type" content="website"> <meta property="og:title" content="Galih Prakoso | Pencarian di Sekitar Titik Terbaik: Local dan Adaptive Random Search"> <meta property="og:url" content="https://galih-prakoso.github.io/id/tulisan/2026/local-adaptive-random-search/"> <meta property="og:description" content="Optimasi di Teknik Industri, Hari #11: local dan adaptive random search, pencarian acak yang memanfaatkan hasil sebelumnya."> <meta property="og:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-11-id.png"> <meta property="og:locale" content="en"> <meta name="twitter:card" content="summary"> <meta name="twitter:title" content="Pencarian di Sekitar Titik Terbaik: Local dan Adaptive Random Search"> <meta name="twitter:description" content="Optimasi di Teknik Industri, Hari #11: local dan adaptive random search, pencarian acak yang memanfaatkan hasil sebelumnya."> <meta name="twitter:image" content="https://galih-prakoso.github.io/assets/img/blog/optimization-day-11-id.png"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="/assets/img/logo/gp-favicon.svg?v=b9c223baa0d35120c37f957e73e051dc"> <link rel="apple-touch-icon" href="/assets/img/logo/gp-apple-touch-icon.png?v=f63d152c5eda915eb3505615bae7d398"> <link rel="stylesheet" href="/assets/css/main.css?v=3116ba77db9ee1581d05bb3e86fbf7f1"> <link rel="canonical" href="https://galih-prakoso.github.io/id/tulisan/2026/local-adaptive-random-search/"> <script src="/assets/js/theme.js?v=5286c3e4c334d0ecb8fc0c40ff4fa7ec"></script> <link defer rel="stylesheet" href="/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/"> <span class="font-weight-bold">Galih</span> Prakoso </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/publications/">publications </a> </li> <li class="nav-item "> <a class="nav-link" href="/blog/">writing </a> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">language </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/">English</a> <div class="dropdown-divider"></div> <a class="dropdown-item " href="/id/">Bahasa Indonesia</a> </div> </li> <li class="nav-item dropdown "> <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-nav-dropdown-toggle="true" aria-haspopup="true" aria-expanded="false">more </a> <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown"> <a class="dropdown-item " href="/logo/">Logo</a> </div> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Pencarian di Sekitar Titik Terbaik: Local dan Adaptive Random Search</h1> <p class="post-meta"> Created on December 06, 2026 </p> <p class="post-tags"> <i class="fa-solid fa-calendar fa-sm"></i> 2026   ·   <i class="fa-solid fa-hashtag fa-sm"></i> optimasi   <i class="fa-solid fa-hashtag fa-sm"></i> random-search   <i class="fa-solid fa-hashtag fa-sm"></i> local-random-search   <i class="fa-solid fa-hashtag fa-sm"></i> adaptive-random-search   <i class="fa-solid fa-hashtag fa-sm"></i> diskon-volume   <i class="fa-solid fa-hashtag fa-sm"></i> teknik-industri   ·   <i class="fa-solid fa-tag fa-sm"></i> seri-optimasi </p> </header> <article class="post-content"> <div id="markdown-content"> <link rel="stylesheet" href="/assets/css/justify.css?v=19"> <script src="/assets/js/lang-switch.js?v=1" data-lang="id" defer></script> <script src="/assets/js/img-zoom.js?v=1" defer></script> <script src="/assets/js/post-edit.js?v=1" data-src="_posts/2026-12-06-mencari-di-sekitar-titik-terbaik.md" defer></script> <script src="/assets/js/series-nav.js?v=1" defer></script> <script src="/assets/js/share-buttons.js?v=4" defer></script> <script src="/assets/js/code-view.js?v=1" defer></script> <script src="/assets/js/lang-nav-id.js" defer></script> <script src="/assets/js/tag-links.js?v=1" defer></script> <p><em>Seri: Optimasi di Teknik Industri, Hari #11. Topik: Local dan Adaptive Random Search</em> · <a href="/blog/2026/searching-near-the-best/">Read in English</a></p> <p><a href="/id/tulisan/2026/pencarian-acak/">Hari #10</a> menunjukkan bahwa pencarian acak tidak memerlukan kemiringan, tetapi setiap pengundian mengabaikan hasil sebelumnya. Tulisan ini membahas dua varian yang memanfaatkan hasil tersebut: local random search dan adaptive random search.</p> <h3 id="ide-pemikiran">Ide Pemikiran</h3> <p>Sebagai contoh, setelah menemukan warung yang murah, pencarian berikutnya lebih masuk akal dilakukan di jalan-jalan sekitar warung tersebut, bukan di seluruh kota dengan peluang yang sama. Jika warung yang dicari belum ditemukan, jangkauan pencarian bisa diperluas lagi.</p> <p>Local random search menerapkan hal ini. Nilai berikutnya tidak lagi diundi secara seragam dari seluruh rentang, melainkan dari distribusi normal yang berpusat pada nilai terbaik saat ini. Parameter \(\sigma\) (standar deviasi) mengatur jarak langkah: sekitar 68% undian jatuh dalam jarak \(\sigma\) dari pusat, dan sekitar 95% dalam jarak \(2\sigma\). Undian yang keluar dari rentang diabaikan, dan nilai terbaik hanya diganti jika hasil undian lebih murah.</p> <p>Adaptive random search menambahkan satu langkah lagi: \(\sigma\) diperkecil seiring bertambahnya iterasi. Pada awal pencarian, langkah yang diambil lebar (exploration), lalu semakin sempit untuk menyisir area di sekitar nilai terbaik (exploitation). Cuevas dkk. membahas kedua varian ini sebagai contoh bagaimana sebuah metode bisa berkembang dengan perubahan kecil pada cara mengundi.</p> <h3 id="contoh-kembali-ke-permasalahan-toko-john">Contoh: Kembali ke Permasalahan Toko John</h3> <p>Masalahnya sama dengan <a href="/id/tulisan/2026/pencarian-acak/">Hari #10</a>, dengan titik awal \(Q = 100\), yaitu titik awal yang sama dengan gradient descent pada <a href="/id/tulisan/2026/metode-klasik-gagal/">Hari #9</a>.</p> <p>Pada satu kali adaptive random search (100 iterasi, \(\sigma\) awal 200), nilai terbaik pada iterasi pertama berpindah ke \(Q = 211\) (biaya 10.658,97 USD), masih pada segmen kurva yang sama dengan titik awal. Iterasi ke-2 melompat ke \(Q = 254\) (10.204,85 USD), melewati lompatan harga pertama. Iterasi ke-7 mencapai \(Q = 425\) (9.967,65 USD). Setelah itu langkah semakin kecil: \(Q = 418\) (iterasi 29), 411 (61), 403 (63), dan akhirnya \(Q = 401\) pada iterasi ke-99 dengan biaya 9.926,69 USD, hanya 0,02% di atas jawaban terbaik.</p> <p><img src="/assets/img/blog/optimization-day-11-id.svg" alt="Lintasan satu kali adaptive random search pada kurva biaya bergerigi, dan perbandingan peluang berakhir tepat di Q=400" style="max-width: 100%; height: auto; display: block; margin: 1rem auto 0.25rem;"></p> <p style="text-align: center;"><em>Gambar 1. Kiri: lintasan nilai terbaik. Kanan: seberapa sering setiap metode berakhir tepat di Q = 400.</em></p> <h3 id="pengaruh-ukuran-langkah">Pengaruh Ukuran Langkah</h3> <p>Setiap metode dijalankan 100.000 kali dengan 100 iterasi, dimulai dari \(Q = 100\).</p> <table> <thead> <tr> <th style="text-align: left">Metode</th> <th style="text-align: left">Rata-rata biaya terbaik (USD)</th> <th style="text-align: left">Dalam 1% dari terbaik</th> <th style="text-align: left">Tepat Q = 400</th> </tr> </thead> <tbody> <tr> <td style="text-align: left">Random search (Hari #10), 100 undian</td> <td style="text-align: left">9.937,67</td> <td style="text-align: left">99,9%</td> <td style="text-align: left">11,8%</td> </tr> <tr> <td style="text-align: left">Local, σ = 10</td> <td style="text-align: left">10.632,46</td> <td style="text-align: left">0,0%</td> <td style="text-align: left">0,0%</td> </tr> <tr> <td style="text-align: left">Local, σ = 50</td> <td style="text-align: left">10.179,68</td> <td style="text-align: left">13,5%</td> <td style="text-align: left">4,6%</td> </tr> <tr> <td style="text-align: left">Local, σ = 100</td> <td style="text-align: left">9.929,39</td> <td style="text-align: left">99,9%</td> <td style="text-align: left">29,5%</td> </tr> <tr> <td style="text-align: left">Local, σ = 200</td> <td style="text-align: left">9.932,95</td> <td style="text-align: left">100,0%</td> <td style="text-align: left">17,7%</td> </tr> <tr> <td style="text-align: left">Adaptive, σ awal = 200</td> <td style="text-align: left">9.926,14</td> <td style="text-align: left">100,0%</td> <td style="text-align: left">61,5%</td> </tr> <tr> <td style="text-align: left">Adaptive, σ awal = 400</td> <td style="text-align: left">9.927,85</td> <td style="text-align: left">100,0%</td> <td style="text-align: left">38,3%</td> </tr> </tbody> </table> <p>Hasil ini menunjukkan tiga hal. Pertama, \(\sigma\) yang terlalu kecil membuat pencarian terjebak. Dengan \(\sigma = 10\), setiap percobaan berakhir di \(Q = 158\) (10.632,46 USD), jawaban yang sama dengan gradient descent. Dari titik tersebut, melompat ke area harga berikutnya (\(Q \geq 250\)) membutuhkan langkah sejauh 92, yaitu 9,2 kali \(\sigma\), sehingga hampir mustahil terjadi. Berbeda dengan gradient descent, jebakan ini bisa dihindari dengan memperbesar \(\sigma\).</p> <p>Kedua, \(\sigma\) yang tetap dan besar bisa melompati area yang murah, tetapi kurang teliti ketika sudah dekat dengan titik optimum. Pada \(\sigma = 200\), hanya 17,7% percobaan berakhir tepat di \(Q = 400\), lebih rendah daripada \(\sigma = 100\) (29,5%).</p> <p>Ketiga, adaptive random search memadukan keduanya. Dengan \(\sigma\) awal 200, 61,5% percobaan berakhir tepat di \(Q = 400\), jauh di atas random search biasa (11,8%) dengan jumlah evaluasi yang sama. Namun \(\sigma\) awal tetap berpengaruh: pada 400, persentasenya turun menjadi 38,3% karena sebagian iterasi awal terbuang untuk langkah yang terlalu lebar.</p> <h3 id="batasan-local-dan-adaptive-random-search">Batasan Local dan Adaptive Random Search</h3> <p>Kedua varian menambah parameter baru yang harus dipilih: \(\sigma\) pada local random search, dan \(\sigma\) awal beserta cara pengurangannya pada adaptive random search. Pilihan yang kurang tepat bisa menghasilkan jawaban yang buruk, seperti \(\sigma = 10\) pada contoh di atas. Selain itu, kedua varian hanya menerima nilai yang lebih baik, sehingga pencarian tidak pernah bergerak ke arah yang lebih mahal untuk keluar dari area yang kurang baik.</p> <h3 id="lalu-apa-gunanya">Lalu Apa Gunanya?</h3> <p>Ada tiga pelajaran praktis. Pertama, memanfaatkan hasil sebelumnya membuat pencarian jauh lebih teliti pada jumlah evaluasi yang sama. Kedua, ukuran langkah menentukan keseimbangan antara menjelajah dan menyisir, dan dalam contoh ini ukuran langkah yang mengecil memberi hasil terbaik. Ketiga, metode ini tetap tidak memerlukan kemiringan, sehingga cocok untuk fungsi biaya yang bergerigi seperti diskon volume.</p> <hr> <h3 id="script-python">Script Python</h3> <p>Contoh toko John pada tulisan ini dapat direproduksi dengan script Python berikut. Script menampilkan satu kali adaptive random search langkah demi langkah, membandingkan beberapa pengaturan \(\sigma\) dengan 100.000 percobaan, lalu menggambar grafiknya. Dibutuhkan Python 3.9+ dengan <code class="language-plaintext highlighter-rouge">numpy</code> dan <code class="language-plaintext highlighter-rouge">matplotlib</code>. Script memuat pernyataan hak cipta penulis (© 2026 Galih Prakoso, MIT License) yang harus tetap disertakan pada setiap salinan atau modifikasi.</p> <div class="code-view" data-src="/assets/code/day-11-local-adaptive-search.py"><a href="/assets/code/day-11-local-adaptive-search.py">day-11-local-adaptive-search.py</a></div> <hr> <h3 id="referensi">Referensi</h3> <p>Cuevas, E., Rosas Caro, J. C., Alejo Reyes, A., González Ayala, P., &amp; Rodriguez, A. (2025). <em>Optimization in Industrial Engineering: From Classical Methods to Modern Metaheuristics with MATLAB Applications</em> (Chapter 7, Sections 7.3–7.4: The Random Search Algorithm and The Adaptive Random Search Method, pp. 133–141). Springer Nature.</p> </div> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Galih Prakoso. © Galih Prakoso. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/al-folio/al-folio" target="_blank" rel="external nofollow noopener">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/assets/al_math/js/mathjax-setup.js"></script> <script src="/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/assets/al_img_tools/js/zoom.js"></script> <script defer src="/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "Peer-reviewed publications in reverse chronological order.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/publications/";
+          },
+        },{id: "nav-writing",
+          title: "writing",
+          description: "Daily notes and articles on optimization, industrial engineering, and manufacturing.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/blog/";
+          },
+        },{id: "dropdown-english",
+              title: "English",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/";
+              },
+            },{id: "dropdown-bahasa-indonesia",
+              title: "Bahasa Indonesia",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/id/";
+              },
+            },{id: "dropdown-logo",
+              title: "Logo",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/logo/";
+              },
+            },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%34%34%35%31%30%39%33%31%32@%73%74%75%64%65%6E%74.%6B%73%75.%65%64%75.%73%61", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0006-1962-5336", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=yG2JbOAAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/galih-prakoso-255bb756", "_blank");
+        },
+      },{
+        id: 'social-rss',
+        title: 'RSS Feed',
+        section: 'Socials',
+        handler: () => {
+          window.open("/feed.xml", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/assets/al_search/js/shortcut-key.js"></script> </body> </html>
