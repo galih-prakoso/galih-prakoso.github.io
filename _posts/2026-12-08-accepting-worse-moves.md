@@ -60,7 +60,7 @@ This run is one of the successful ones. As the table below shows, only about 23%
 
 ### When Does Simulated Annealing Help?
 
-Each setting was run 100,000 times with 100 iterations, starting at $$Q = 100$$. "Accept improvements only" is the adaptive random search from Day #11, and simulated annealing uses an initial temperature of 300.
+Each setting was run 100,000 times with 100 iterations, starting at $$Q = 100$$. "Accept improvements only" is the adaptive random search from [Day #11]({{ '/blog/2026/searching-near-the-best/' | relative_url }}), and simulated annealing uses an initial temperature of 300.
 
 | Initial step size | Method | Mean best cost (USD) | Within 1% of best | Exactly Q = 400 |
 | :--- | :--- | :--- | :--- | :--- |

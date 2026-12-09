@@ -62,7 +62,7 @@ Percobaan ini termasuk yang berhasil. Seperti terlihat pada tabel berikut, hanya
 
 ### Kapan Simulated Annealing Membantu?
 
-Setiap pengaturan dijalankan 100.000 kali dengan 100 iterasi, dimulai dari $$Q = 100$$. Kolom "Hanya terima yang lebih baik" adalah adaptive random search dari Hari #11, dan simulated annealing memakai temperatur awal 300.
+Setiap pengaturan dijalankan 100.000 kali dengan 100 iterasi, dimulai dari $$Q = 100$$. Kolom "Hanya terima yang lebih baik" adalah adaptive random search dari [Hari #11]({{ '/id/tulisan/2026/local-adaptive-random-search/' | relative_url }}), dan simulated annealing memakai temperatur awal 300.
 
 | Ukuran langkah awal | Metode | Rata-rata biaya terbaik (USD) | Dalam 1% dari terbaik | Tepat Q = 400 |
 | :--- | :--- | :--- | :--- | :--- |
